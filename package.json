@@ -1,0 +1,10 @@
+{
+  "name": "bunrun",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "bun run orchestrator.ts",
+    "deploy": "bun run deployer.ts",
+    "init-db": "bun run -e \"import { Database } from 'bun:sqlite'; const db = new Database('bunrun.db'); db.run(await Bun.file('schema.sql').text()); db.run('PRAGMA journal_mode = WAL'); console.log('Database initialized.');\""
+  }
+}
